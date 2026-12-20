@@ -9,9 +9,9 @@ Son tres modelos que trabajan juntos, todos entrenados desde cero, sin pesos de 
 
 | Parte | Archivo | Qué hace | SHA-256 |
 |---|---|---|---|
-| Zonas | [`modelo/dispositor-phone-v1.onnx`](modelo/dispositor-phone-v1.onnx) (4,6 MB) | U-Net de 7 clases: marca las zonas de la página a 768 px | `94b1ab4b2911041b37596b6635335bdf115d3491dadc49642d1fa1fa18db06f9` |
-| Separador | [`modelo/dispositor-phone-v1-separador.onnx`](modelo/dispositor-phone-v1-separador.onnx) (36 KB) | Red pequeña de 31 rasgos: decide si una línea abre un bloque nuevo | `df590d1740646244165876333dafa6689bbe18f9ea8a1755b46ec3cad9af8643` |
-| Clases | [`modelo/dispositor-phone-v1-clases.onnx`](modelo/dispositor-phone-v1-clases.onnx) (44 KB) | Red pequeña de 43 rasgos: clase de cada bloque (párrafo, título, lista, pie de foto) | `207fcbac742473b8c6c8da8273e988443ce4aa4e305da9b991f62055ba5bc66a` |
+| Zonas | [`modelo/dispositor-phone-v1.onnx`](modelo/dispositor-phone-v1.onnx) (4,6 MB) | U-Net de 7 clases: marca las zonas de la página a 768 px | `057a74cccfe8fcd77e68e76298a652627e98e479f47ee9d03fb116b3977669fc` |
+| Separador | [`modelo/dispositor-phone-v1-separador.onnx`](modelo/dispositor-phone-v1-separador.onnx) (36 KB) | Red pequeña de 31 rasgos: decide si una línea abre un bloque nuevo | `b45f417a323ab9f4e04566586ee475d76c3f21a5a1168afcecd4f9f044ca635f` |
+| Clases | [`modelo/dispositor-phone-v1-clases.onnx`](modelo/dispositor-phone-v1-clases.onnx) (44 KB) | Red pequeña de 43 rasgos: clase de cada bloque (párrafo, título, lista, pie de foto) | `36f5424557ecc80fe17557cab630a08087d1ec87a526feba379c9d50ea4e8247` |
 
 ## Cómo trabaja
 La red de imagen sola agrupaba mal los bloques de páginas reales, así que Dispositor es un **híbrido**:
@@ -24,7 +24,7 @@ Si cualquier modelo falla, el texto queda en el orden de líneas de siempre. El 
 
 ## Datos de entrenamiento
 - **Zonas:** páginas sintéticas dibujadas por un generador propio (`generador/`): de 1 a 3 columnas, títulos, párrafos, listas, tablas, figuras, pies de foto, encabezados y pies de página. El texto viene de libros de dominio público de Project Gutenberg en 6 idiomas, con tipografías de Google Fonts (OFL y Apache) y defectos de escáner simulados. Después se afinó con páginas reales.
-- **Separador y clases:** rasgos numéricos de 384 páginas reales de 166 documentos anotadas a mano por el autor: libros y tesis de dominio público o con licencia abierta **sin «compartir igual»** (HAL CC0, CC BY y Licence Ouverte 2.0 de Etalab, OpenStax, Firenze University Press, Ariadna Ediciones, Edizioni Ca’ Foscari y escaneos de dominio público). La lista completa de documentos está en los [créditos del sitio](https://www.minicookies.net/creditos).
+- **Separador y clases:** rasgos numéricos de 384 páginas reales de 166 documentos anotadas a mano por el autor: libros y tesis de dominio público o con licencia abierta (HAL CC0, CC BY y Licence Ouverte 2.0 de Etalab, OpenStax, Firenze University Press, Ariadna Ediciones, Edizioni Ca’ Foscari y escaneos de dominio público). La lista completa de documentos está en los [créditos del sitio](https://www.minicookies.net/creditos).
 - Las páginas, las imágenes y los PDF no se publican en este repositorio.
 
 ## Resultados
@@ -53,7 +53,7 @@ Este repositorio no acepta contribuciones: los *pull requests* se cierran sin re
 **Dispositor** rebuilds the structure of a page (title, paragraph, list, table, image, caption, header or footer blocks, and reading order) so recognized text comes out with paragraphs, Markdown and Word. On Mini Cookies it runs in text recognition (OCR) with **"Effort: High"**, fully inside the browser.
 
 - Three in-house models trained from scratch: a 7-class U-Net for zones, a small line separator (31 features) and a block classifier (43 features). A hybrid with classic code assigns lines to zones and computes the reading order (X-Y cut).
-- Zones trained on synthetic pages (public-domain Project Gutenberg text, OFL/Apache fonts); separator and classifier on 384 real pages from 166 public-domain or openly licensed documents, without share-alike licenses.
+- Zones trained on synthetic pages (public-domain Project Gutenberg text, OFL/Apache fonts); separator and classifier on 384 real pages from 166 public-domain or openly licensed documents.
 - Cross-validation: line grouping F1 0.937, exact blocks 0.762, block class 0.905; held-out pages: reading order 1.000.
 - License: [Mini Cookies Source Code and Models License 1.3](LICENSE.md) (source-available, not open source). The code may be read and studied; the models may only be used inside the tools of minicookies.net: without written permission you may not copy them for other uses, redistribute, modify or retrain them, or use them to train other models. The Spanish text of the license prevails.
 - The license is the same as the site's; its references to `vendor/` and `creditos.html` point to the [MiniCookies-Home](https://github.com/ChicoCarpio/MiniCookies-Home) repository and the [site credits](https://www.minicookies.net/en/creditos). This repository includes no third-party code: the libraries it uses (PyTorch, ONNX and others) are installed separately, each under its own license.
