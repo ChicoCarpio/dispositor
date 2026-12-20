@@ -9,9 +9,9 @@ Son tres modelos que trabajan juntos, todos entrenados desde cero, sin pesos de 
 
 | Parte | Archivo | Qué hace | SHA-256 |
 |---|---|---|---|
-| Zonas | [`modelo/dispositor-phone-v1.onnx`](modelo/dispositor-phone-v1.onnx) (4,6 MB) | U-Net de 7 clases: marca las zonas de la página a 768 px | `057a74cccfe8fcd77e68e76298a652627e98e479f47ee9d03fb116b3977669fc` |
-| Separador | [`modelo/dispositor-phone-v1-separador.onnx`](modelo/dispositor-phone-v1-separador.onnx) (36 KB) | Red pequeña de 31 rasgos: decide si una línea abre un bloque nuevo | `b45f417a323ab9f4e04566586ee475d76c3f21a5a1168afcecd4f9f044ca635f` |
-| Clases | [`modelo/dispositor-phone-v1-clases.onnx`](modelo/dispositor-phone-v1-clases.onnx) (44 KB) | Red pequeña de 43 rasgos: clase de cada bloque (párrafo, título, lista, pie de foto) | `36f5424557ecc80fe17557cab630a08087d1ec87a526feba379c9d50ea4e8247` |
+| Zonas | [`modelo/dispositor-phone-v1.onnx`](modelo/dispositor-phone-v1.onnx) (4,6 MB) | U-Net de 7 clases: marca las zonas de la página a 768 px | `c66d20e6d732e75f5bf17dd84483a4a8974b58901fa25ff66246814d8a74dd9e` |
+| Separador | [`modelo/dispositor-phone-v1-separador.onnx`](modelo/dispositor-phone-v1-separador.onnx) (36 KB) | Red pequeña de 31 rasgos: decide si una línea abre un bloque nuevo | `a05bf554ba24103ea1518911bfca35706c7a5a73932144b51d0e74d652121132` |
+| Clases | [`modelo/dispositor-phone-v1-clases.onnx`](modelo/dispositor-phone-v1-clases.onnx) (44 KB) | Red pequeña de 43 rasgos: clase de cada bloque (párrafo, título, lista, pie de foto) | `8ad656e256dda94bca31671958aacf36460d3f939e85db3904b72de95959dac2` |
 
 ## Cómo trabaja
 La red de imagen sola agrupaba mal los bloques de páginas reales, así que Dispositor es un **híbrido**:
